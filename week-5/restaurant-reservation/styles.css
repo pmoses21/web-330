@@ -3,9 +3,126 @@
   Chapter 2
   Programming Assignment
 
-  Author:
-  Date:
-  Filename:
+  Author: Pat M
+  Date: 11/22/26
+  Filename: styles.css
 */
 
 /* Add your CSS styles here */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f3d2e, #1e5c45);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.form-container {
+  width: 90%;
+  max-width: 400px;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #2c3e50;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 30px;
+  color: #777777;
+  font-size: 14px;
+  text-align: center;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 22px;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #e67e22;
+  outline: none;
+}
+
+input[type="submit"] {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #e67e22;
+  color: #ffffff;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="submit"]:hover {
+  background-color: #cf6d17;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#message {
+  margin: 25px 0 0;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+#message:empty {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pending {
+  background-color: #fff4e5;
+  color: #8a5a00;
+}
+
+.success {
+  background-color: #e6f7ec;
+  color: #1e7b3c;
+}
+
+.error {
+  background-color: #fdecea;
+  color: #b3261e;
+}
