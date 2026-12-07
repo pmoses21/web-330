@@ -3,9 +3,55 @@
   Chapter 3
   Programming Assignment
 
-  Author:
-  Date:
-  Filename:
+  Author: Pat M
+  Date: 12/6/26
+  Filename: styles.css
 */
 
 /* Add your CSS styles here */
+body {
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 25px;
+  background: linear-gradient(135deg, #0f3d2e, #1e5c45);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.chef-container {
+  width: 260px;
+  min-height: 200px;
+  padding: 25px;
+  background-color: #ffffff;
+  border-top: 6px solid #e67e22;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.chef-container h2 {
+  margin: 0 0 15px;
+  color: #0f3d2e;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.chef-container p {
+  margin: 8px 0;
+  color: #333333;
+}
+
+.chef-container strong {
+  color: #e67e22;
+}
+
+.chef-error {
+  padding: 12px;
+  background-color: #fdecea;
+  color: #b3261e;
+  border-radius: 6px;
+  text-align: center;
+}

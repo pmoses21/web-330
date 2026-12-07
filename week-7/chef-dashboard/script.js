@@ -3,31 +3,88 @@
   Chapter 3
   Programming Assignment
 
-  Author:
-  Date:
-  Filename: chefs.js
+  Author: Pat M
+  Date: 12/6/26
+  Filename: script.js
 */
 
 "use strict";
-
-// TODO: Define an array of chef objects
+// list of chefs
 let chefs = [
-  // Each chef object should have a name, specialty, weakness, and restaurantLocation
+  {
+    name: "Marco Rossi",
+    specialty: "Handmade pasta",
+    weakness: "Desserts",
+    restaurantLocation: "Phoenix, AZ"
+  },
+  {
+    name: "Elena Garcia",
+    specialty: "Street tacos",
+    weakness: "Seafood",
+    restaurantLocation: "El Paso, TX"
+  },
+  {
+    name: "Kenji Sato",
+    specialty: "Sushi",
+    weakness: "Barbecue",
+    restaurantLocation: "Las Cruces, NM"
+  }
 ];
 
-// TODO: Define a function to retrieve the first chef's information
+// gets the first chef after 2 seconds
 function retrieveChef1() {
-  // This function should return a promise that resolves with the chef's information after a delay
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      // about a 1 in 5 chance of failing so the error message can be tested
+      if (Math.random() < 0.2) {
+        reject("Unable to retrieve data for Chef 1.");
+      } else {
+        resolve(chefs[0]);
+      }
+    }, 2000);
+  });
 }
 
-// TODO: Define a function to retrieve the second chef's information
+// gets the second chef after 3 seconds
 function retrieveChef2() {
-  // This function should return a promise that resolves with the chef's information after a delay
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (Math.random() < 0.2) {
+        reject("Unable to retrieve data for Chef 2.");
+      } else {
+        resolve(chefs[1]);
+      }
+    }, 3000);
+  });
 }
 
-// TODO: Define a function to retrieve the third chef's information
+// gets the third chef after 4 seconds
 function retrieveChef3() {
-  // This function should return a promise that resolves with the chef's information after a delay
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (Math.random() < 0.2) {
+        reject("Unable to retrieve data for Chef 3.");
+      } else {
+        resolve(chefs[2]);
+      }
+    }, 4000);
+  });
 }
 
-// TODO: Use Promise.allSettled to retrieve all chefs' information and update the webpage accordingly
+// wait for all three chefs, then update each section
+Promise.allSettled([retrieveChef1(), retrieveChef2(), retrieveChef3()]).then((results) => {
+  results.forEach((result, index) => {
+    let section = document.getElementById(`chef${index + 1}`);
+
+    if (result.status === "fulfilled") {
+      let chef = result.value;
+      section.innerHTML = `
+        <h2>${chef.name}</h2>
+        <p><strong>Specialty:</strong> ${chef.specialty}</p>
+        <p><strong>Weakness:</strong> ${chef.weakness}</p>
+        <p><strong>Location:</strong> ${chef.restaurantLocation}</p>`;
+    } else {
+      section.innerHTML = `<p class="chef-error">${result.reason}</p>`;
+    }
+  });
+});

@@ -6,23 +6,34 @@ const chefs = [
   { name: "Chef C", specialty: "Japanese cuisine", location: "Tokyo" }
 ];
 
+///ISSUE: all chefs share this one variable, so it could get overwritten
+let currentChef = null;
+
 function retrieveChef(index, delay) {
   return new Promise((resolve) => {
     setTimeout(() => resolve(chefs[index]), delay);
   });
 }
 
-Promise.allSettled([
-  retrieveChef(0, 600),
-  retrieveChef(1, 900),
-  retrieveChef(2, 1200)
-]).then(results => {
-  results.forEach((result, index) => {
-    const el = document.getElementById(`chef${index + 1}`);
-    if (result.status === "fulfilled") {
-      el.innerHTML = `<h2>${result.value.name}</h2>
-                      <p>Specialty: ${result.value.specialty}</p>
-                      <p>Location: ${result.value.location}</p>`;
+// ISSUE: relies on currentChef still being the right chef when it runs
+function displayChef(elementNumber) {
+  const el = document.getElementById(`chef${elementNumber}`);
+  el.innerHTML = `<h2>${currentChef.name}</h2>
+                  <p>Specialty: ${currentChef.specialty}</p>
+                  <p>Location: ${currentChef.location}</p>`;
+}
+
+async function loadChefs() {
+  const delays = [600, 900, 1200];
+  // ISSUE: chefs now load one at a time instead of all at once
+  for (let i = 0; i < chefs.length; i++) {
+    try {
+      currentChef = await retrieveChef(i, delays[i]);
+      displayChef(i + 1);
+    } catch (error) {
+      console.error(`Could not retrieve chef ${i + 1}:`, error);
     }
-  });
-});
+  }
+}
+
+loadChefs();
