@@ -6,25 +6,34 @@ const movies = [
   { title: "Interstellar", director: "Christopher Nolan", year: 2014, synopsis: "A journey beyond Earth." }
 ];
 
-let currentMovie = null;
-
 function fetchMovie(title) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const movie = movies.find(m => m.title.toLowerCase() === title.toLowerCase());
+
       movie ? resolve(movie) : reject("Movie not found");
+
     }, 800);
   });
 }
 
 document.getElementById("movie-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const title = document.getElementById("title-input").value;
 
+  // Remove if error already in spot
+  showError("");
+
   try {
-    fetchMovie(title).then(movie => currentMovie = movie);
-    displayMovie(currentMovie);
+    // Once movie is received, then show it
+    const movie = await fetchMovie(title);
+
+    displayMovie(movie);
+
   } catch (err) {
+    document.getElementById("movie-info").style.display = "none";
+
     showError(err);
   }
 });
@@ -33,9 +42,13 @@ function displayMovie(movie) {
   if (!movie) return;
 
   document.getElementById("movie-title").textContent = movie.title;
+
   document.getElementById("movie-director").textContent = "Director: " + movie.director;
+
   document.getElementById("movie-year").textContent = "Year: " + movie.year;
+
   document.getElementById("movie-synopsis").textContent = movie.synopsis;
+
   document.getElementById("movie-info").style.display = "block";
 }
 

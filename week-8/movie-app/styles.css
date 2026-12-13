@@ -3,9 +3,122 @@
   Chapter 4
   Programming Assignment
 
-  Author:
-  Date:
-  Filename:
+  Author: Pat M
+  Date: 12/12/26
+  Filename: styles.css
 */
 
-/* Add your styles here */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at top, #4a4a7a, #1b1b2f 70%);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.form-container {
+  width: 90%;
+  max-width: 520px;
+  padding: 35px;
+  background-color: #ffffff;
+  border-top: 12px dashed #1b1b2f;
+  border-bottom: 12px dashed #1b1b2f;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  margin: 0 0 6px;
+  color: #1b1b2f;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.hint {
+  margin: 0 0 20px;
+  color: #777777;
+  font-size: 13px;
+  text-align: center;
+}
+
+#movie-form {
+  display: flex;
+  gap: 10px;
+}
+
+#title-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+#title-input:focus {
+  border-color: #f5c518;
+  outline: none;
+}
+
+#movie-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f5c518;
+  color: #1b1b2f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+#movie-form button:hover {
+  background-color: #dbb012;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#movie-info {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background-color: #f7f7fb;
+  border-left: 6px solid #f5c518;
+  border-radius: 6px;
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#movie-title {
+  margin: 0 0 12px;
+  color: #1b1b2f;
+}
+
+#movie-info p {
+  margin: 6px 0;
+  color: #333333;
+  line-height: 1.5;
+}
+
+#movie-synopsis {
+  font-style: italic;
+}
+
+#error-message {
+  margin: 20px 0 0;
+  color: #b3261e;
+  text-align: center;
+}
